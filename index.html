@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD to the Best Colleague!</title>
+    <style>
+        body {
+            background-color: #0f172a; 
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #38bdf8; 
+            margin-bottom: 10px;
+        }
+        .typing-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* Photo Gallery Section */
+        .gallery {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .photo-card {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+            width: 150px;
+        }
+        .photo-card:nth-child(even) {
+            transform: rotate(3deg);
+        }
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.1);
+            z-index: 10;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+        .caption {
+            color: #333;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Birthday! 🎂</h1>
+        <div class="typing-text" id="wish"></div>
+    </div>
+
+    <div class="gallery">
+        <div class="photo-card">
+            <img src="funny1.jpg" alt="Funny Moment 1">
+            <div class="caption">The "Work Mode"</div>
+        </div>
+        <div class="photo-card">
+            <img src="funny2.jpg" alt="Funny Moment 2">
+            <div class="caption">The Specialist 😂</div>
+        </div>
+        <div class="photo-card">
+            <img src="funny3.jpg" alt="Funny Moment 3">
+            <div class="caption">Birthday Target!</div>
+        </div>
+    </div>
+
+    <script>
+        const text = "Wishing you a fantastic day! \n\n It's been great working with a junior who keeps the team energy so high. Here's to more learning, fewer overtime shifts, and a massive career ahead of you! \n\n Cheers to you!";
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                document.getElementById("wish").innerHTML += text.charAt(index) === '\n' ? '<br>' : text.charAt(index);
+                index++;
+                setTimeout(type, 50);
+            }
+        }
+
+        window.onload = type;
+    </script>
+</body>
+</html>
